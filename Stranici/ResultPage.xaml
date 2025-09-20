@@ -1,0 +1,155 @@
+﻿<Page x:Class="MentorMatchWPF.Stranici.ResultsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Результаты" Height="1024" Width="1440">
+
+    <Grid>
+        <!-- Фоновые элементы -->
+        <Rectangle Fill="#FFF" Width="1440" Height="1024"/>
+
+        <!-- Вертикальная линия разделитель -->
+        <Line X1="372" Y1="0" X2="372" Y2="1024" 
+              Stroke="#CCCCCC" StrokeThickness="1"/>
+
+        <!-- Левая панель (меню) -->
+        <StackPanel Width="372" HorizontalAlignment="Left">
+            <!-- Логотип -->
+            <Border Width="224" Height="216" Margin="96,22,0,0" 
+                    Background="LightGray" CornerRadius="10">
+                <TextBlock Text="Logo" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="#666666" FontSize="16"/>
+            </Border>
+
+            <!-- Кнопки меню -->
+            <StackPanel Margin="73,100,0,0">
+                <!-- Пройти тест -->
+                <Button Content="Пройти тест"
+                        Width="270" Height="60"
+                        Background="Transparent"
+                        Foreground="#333333"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,0,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Все менторы -->
+                <Button Content="Все менторы"
+                        Width="270" Height="59"
+                        Background="#FF944C"
+                        Foreground="White"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,10,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="9.5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Частые вопросы -->
+                <Button Content="Частые вопросы"
+                        Width="270" Height="59"
+                        Background="Transparent"
+                        Foreground="#333333"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,0,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="9.5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+
+            <!-- Кнопка выхода -->
+            <Button Content="Выйти"
+                    Width="269" Height="59"
+                    Background="Transparent"
+                    Foreground="#333333"
+                    FontSize="16"
+                    BorderBrush="#FF944C"
+                    BorderThickness="1"
+                    HorizontalContentAlignment="Left"
+                    Padding="20,0,0,0"
+                    Margin="73,300,0,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="9.5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+
+        <!-- Правая панель (результаты) -->
+        <Grid Margin="372,0,0,0">
+            <!-- Заголовок -->
+            <TextBlock Text="ТВОИ РЕЗУЛЬТАТЫ"
+                      HorizontalAlignment="Center" VerticalAlignment="Top"
+                      Margin="0,50,0,0" FontSize="36" FontWeight="Bold"
+                      Foreground="#FF944C"/>
+
+            <!-- Карточки менторов -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" Margin="0,100,0,0">
+
+                <!-- Ментор 1 -->
+                <Border Width="374" Height="374" Background="White" 
+                       CornerRadius="10" BorderBrush="#FF944C" BorderThickness="2"
+                       Margin="0,0,40,0">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Виктор Иванов" FontSize="20" FontWeight="Bold"
+                                  Foreground="#333333" Margin="0,0,0,15"/>
+                        <TextBlock Text="Хобби: Чтение, спорт" FontSize="16"
+                                  Foreground="#666666" Margin="0,0,0,10"/>
+                        <TextBlock Text="Интересы: Программирование" FontSize="16"
+                                  Foreground="#666666" Margin="0,0,0,20"/>
+                        <Button Content="Выбрать" Width="120" Height="40"
+                               Background="#FF944C" Foreground="White" FontSize="16"
+                               BorderThickness="0" HorizontalAlignment="Center">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ментор 2 -->
+                <Border Width="374" Height="374" Background="White" 
+                       CornerRadius="10" BorderBrush="#FF944C" BorderThickness="2">
+                    <StackPanel Margin="20">
+                        <TextBlock Text="Анна Петрова" FontSize="20" FontWeight="Bold"
+                                  Foreground="#333333" Margin="0,0,0,15"/>
+                        <TextBlock Text="Хобби: Фотография, искусство" FontSize="16"
+                                  Foreground="#666666" Margin="0,0,0,10"/>
+                        <TextBlock Text="Интересы: Дизайн, UX/UI" FontSize="16"
+                                  Foreground="#666666" Margin="0,0,0,20"/>
+                        <Button Content="Выбрать" Width="120" Height="40"
+                               Background="#FF944C" Foreground="White" FontSize="16"
+                               BorderThickness="0" HorizontalAlignment="Center">
+                            <Button.Resources>
+                                <Style TargetType="Border">
+                                    <Setter Property="CornerRadius" Value="5"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

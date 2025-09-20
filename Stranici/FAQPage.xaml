@@ -1,0 +1,253 @@
+﻿<Page x:Class="MentorMatchWPF.Stranici.FAQPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Частые вопросы" Height="1024" Width="1440">
+
+    <Grid>
+        <!-- Фоновые элементы -->
+        <Rectangle Fill="#FFF" Width="1440" Height="1024"/>
+
+        <!-- Вертикальная линия разделитель -->
+        <Line X1="372" Y1="0" X2="372" Y2="1024" 
+              Stroke="#CCCCCC" StrokeThickness="1"/>
+
+        <!-- Левая панель (меню) -->
+        <StackPanel Width="372" HorizontalAlignment="Left">
+            <!-- Логотип -->
+            <Border Width="224" Height="216" Margin="96,22,0,0" 
+                    Background="LightGray" CornerRadius="10">
+                <TextBlock Text="Logo" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Foreground="#666666" FontSize="16"/>
+            </Border>
+
+            <!-- Кнопки меню -->
+            <StackPanel Margin="73,100,0,0">
+                <!-- Пройти тест -->
+                <Button Content="Пройти тест"
+                        Width="270" Height="60"
+                        Background="Transparent"
+                        Foreground="#333333"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,0,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="10"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Все менторы -->
+                <Button Content="Все менторы"
+                        Width="270" Height="59"
+                        Background="Transparent"
+                        Foreground="#333333"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,10,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="9.5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Частые вопросы -->
+                <Button Content="Частые вопросы"
+                        Width="270" Height="59"
+                        Background="#FF944C"
+                        Foreground="White"
+                        FontSize="16"
+                        BorderThickness="0"
+                        HorizontalContentAlignment="Left"
+                        Padding="20,0,0,0"
+                        Margin="0,0,0,10">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="9.5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+
+            <!-- Кнопка выхода -->
+            <Button Content="Выйти"
+                    Width="269" Height="59"
+                    Background="Transparent"
+                    Foreground="#333333"
+                    FontSize="16"
+                    BorderBrush="#FF944C"
+                    BorderThickness="1"
+                    HorizontalContentAlignment="Left"
+                    Padding="20,0,0,0"
+                    Margin="73,300,0,0">
+                <Button.Resources>
+                    <Style TargetType="Border">
+                        <Setter Property="CornerRadius" Value="9.5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </StackPanel>
+
+        <!-- Правая панель (контент) -->
+        <Grid Margin="372,0,0,0">
+            <!-- Круглый элемент справа -->
+            <Border Width="77" Height="77" 
+                   CornerRadius="38.5"
+                   Background="#FF944C"
+                   HorizontalAlignment="Right"
+                   VerticalAlignment="Top"
+                   Margin="0,33,80,0">
+                <TextBlock Text="!"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center"
+                          FontSize="36"
+                          FontWeight="Bold"
+                          Foreground="White"/>
+            </Border>
+
+            <!-- Заголовок -->
+            <TextBlock Text="Частые вопросы"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       Margin="0,50,0,0"
+                       FontSize="36"
+                       FontWeight="Bold"
+                       Foreground="#FF944C"
+                       TextAlignment="Center"/>
+
+            <!-- Аккордеон с вопросами -->
+            <StackPanel Margin="100,120,100,50" VerticalAlignment="Top">
+
+                <!-- Вопрос 1 -->
+                <Border x:Name="Question1" Width="818" Height="122" 
+                       Background="White" CornerRadius="19.5"
+                       BorderBrush="#FF944C" BorderThickness="2"
+                       Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Заголовок вопроса -->
+                        <Border Background="#FF944C" CornerRadius="17.5" 
+                               Height="122" VerticalAlignment="Top">
+                            <Grid>
+                                <TextBlock Text="01" Margin="30,0,0,0" 
+                                          VerticalAlignment="Center" FontSize="24" 
+                                          FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="От чего зависит какой будет ментор?" 
+                                          Margin="80,0,50,0" VerticalAlignment="Center" 
+                                          FontSize="18" Foreground="White"/>
+
+                                <!-- Кнопка развертывания -->
+                                <Button x:Name="ToggleButton1" Width="30" Height="30"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Margin="0,0,30,0" Background="Transparent" 
+                                       BorderThickness="0" Click="ToggleButton1_Click">
+                                    <Path Data="M1221 243.5V268.5 M1208 256.5H1233" 
+                                         Stroke="White" StrokeThickness="2"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <!-- Содержимое ответа (изначально скрыто) -->
+                        <Border x:Name="Answer1" Grid.Row="1" Background="#FFF9F5" 
+                               CornerRadius="0,0,17,17" Visibility="Collapsed"
+                               Padding="30,20,30,20">
+                            <TextBlock Text="Ментор подбирается на основе ваших интересов, целей обучения и личных предпочтений. Мы используем алгоритм подбора, который учитывает ваши ответы в тесте и пожелания."
+                                      TextWrapping="Wrap" FontSize="16" 
+                                      Foreground="#333333"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Вопрос 2 -->
+                <Border x:Name="Question2" Width="824" Height="122" 
+                       Background="White" CornerRadius="19.5"
+                       BorderBrush="#FF944C" BorderThickness="2"
+                       Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Background="#FF944C" CornerRadius="17.5" 
+                               Height="122" VerticalAlignment="Top">
+                            <Grid>
+                                <TextBlock Text="02" Margin="30,0,0,0" 
+                                          VerticalAlignment="Center" FontSize="24" 
+                                          FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="Что нам делать с ментором?" 
+                                          Margin="80,0,50,0" VerticalAlignment="Center" 
+                                          FontSize="18" Foreground="White"/>
+
+                                <Button x:Name="ToggleButton2" Width="30" Height="30"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Margin="0,0,30,0" Background="Transparent" 
+                                       BorderThickness="0" Click="ToggleButton2_Click">
+                                    <Path Data="M1220 376.5V401.5 M1207 389.5H1232" 
+                                         Stroke="White" StrokeThickness="2"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="Answer2" Grid.Row="1" Background="#FFF9F5" 
+                               CornerRadius="0,0,17,17" Visibility="Collapsed"
+                               Padding="30,20,30,20">
+                            <TextBlock Text="С ментором можно обсуждать учебные вопросы, получать консультации по проектам, планировать учебный процесс, а также проводить совместный досуг и участвовать в мероприятиях."
+                                      TextWrapping="Wrap" FontSize="16" 
+                                      Foreground="#333333"/>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- Вопрос 3 -->
+                <Border x:Name="Question3" Width="825" Height="122" 
+                       Background="White" CornerRadius="19.5"
+                       BorderBrush="#FF944C" BorderThickness="2">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Border Background="#FF944C" CornerRadius="17.5" 
+                               Height="122" VerticalAlignment="Top">
+                            <Grid>
+                                <TextBlock Text="03" Margin="30,0,0,0" 
+                                          VerticalAlignment="Center" FontSize="24" 
+                                          FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="Кто такой ментор?" 
+                                          Margin="80,0,50,0" VerticalAlignment="Center" 
+                                          FontSize="18" Foreground="White"/>
+
+                                <Button x:Name="ToggleButton3" Width="30" Height="30"
+                                       HorizontalAlignment="Right" VerticalAlignment="Center"
+                                       Margin="0,0,30,0" Background="Transparent" 
+                                       BorderThickness="0" Click="ToggleButton3_Click">
+                                    <Path Data="M1235.87 522.515L1218.19 540.192 M1217.49 522.515L1235.16 540.192" 
+                                         Stroke="White" StrokeThickness="2"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+
+                        <Border x:Name="Answer3" Grid.Row="1" Background="#FFF9F5" 
+                               CornerRadius="0,0,17,17" Visibility="Collapsed"
+                               Padding="30,20,30,20" Height="180">
+                            <TextBlock Text="Ментор - это опытный студент или выпускник, который помогает новичкам адаптироваться в учебном заведении. Он делится знаниями, опытом и поддерживает на протяжении всего учебного пути. Ментор становится не только наставником, но и другом, с которым можно обсуждать не только учебные, но и личные вопросы."
+                                      TextWrapping="Wrap" FontSize="16" 
+                                      Foreground="#333333"/>
+                        </Border>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>
